@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐鱼体育 · 活力运动生活</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f0f2f5;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2rem 1.2rem;
+        }
+        .page {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        /* 主视觉 - 卡片式 hero */
+        .hero-card {
+            background: linear-gradient(145deg, #ffffff, #fafcff);
+            border-radius: 28px;
+            padding: 3rem 2.4rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: box-shadow 0.2s;
+        }
+        .hero-card:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+        }
+        .hero-title {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+        .hero-sub {
+            font-size: 1.1rem;
+            color: #475569;
+            max-width: 600px;
+            margin-bottom: 1.8rem;
+        }
+        .hero-tagline {
+            display: inline-block;
+            background: #e6edf5;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #1e3a5f;
+            border: 1px solid #d0ddee;
+        }
+
+        /* 通用卡片网格 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 1.8rem 2rem;
+            border: 1px solid #e9edf4;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.02);
+            transition: transform 0.15s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+            transform: translateY(-3px);
+        }
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.6rem;
+            display: block;
+        }
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+        .card p {
+            color: #475569;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+        .card .meta {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            border-top: 1px solid #ecf1f7;
+            padding-top: 0.8rem;
+        }
+
+        /* 自然链接段落 */
+        .link-paragraph {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.2rem;
+            border: 1px solid #e9edf4;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            font-size: 1rem;
+            color: #334155;
+        }
+        .link-paragraph a {
+            color: #1e4a6b;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1.5px solid #b4c9db;
+            transition: border-color 0.15s, color 0.15s;
+        }
+        .link-paragraph a:hover {
+            color: #0c2b41;
+            border-bottom-color: #1e4a6b;
+        }
+
+        /* 适合人群卡片微调 */
+        .persona-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.6rem 1.8rem;
+            border: 1px solid #e9edf4;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+        .persona-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .persona-card p {
+            color: #475569;
+            font-size: 0.9rem;
+        }
+        .persona-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .faq-mini {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 2.2rem;
+            border: 1px solid #e9edf4;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            margin-bottom: 2rem;
+        }
+        .faq-mini h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #0f172a;
+        }
+        .faq-item {
+            margin-top: 1rem;
+        }
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+            color: #1e293b;
+        }
+        .faq-item p {
+            color: #475569;
+            font-size: 0.9rem;
+            margin-left: 0.2rem;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-align: center;
+            padding: 1.8rem 0 0.5rem;
+            border-top: 1px solid #dce3ec;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 740px) {
+            body {
+                padding: 1.2rem 0.9rem;
+            }
+            .hero-card {
+                padding: 2rem 1.4rem;
+            }
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .grid-2,
+            .grid-3,
+            .persona-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .card,
+            .persona-card,
+            .link-paragraph,
+            .faq-mini {
+                padding: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 主视觉卡片 -->
+    <div class="hero-card">
+        <span class="hero-tagline">🏃 日常即赛场</span>
+        <h1 class="hero-title">乐鱼体育 · 运动不止一面</h1>
+        <p class="hero-sub">
+            不论你是清晨跑者、周末球友，还是日常热爱流汗的生活家——<br>
+            运动带来的节奏感，从来不该被场地或时间限制。
+        </p>
+        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+            <span style="background: #eef4fa; padding: 0.2rem 1rem; border-radius: 30px; font-size: 0.8rem; color: #1e3a5f;">⚽ 球场</span>
+            <span style="background: #eef4fa; padding: 0.2rem 1rem; border-radius: 30px; font-size: 0.8rem; color: #1e3a5f;">🏀 竞技</span>
+            <span style="background: #eef4fa; padding: 0.2rem 1rem; border-radius: 30px; font-size: 0.8rem; color: #1e3a5f;">🎯 专注</span>
+        </div>
+    </div>
+
+    <!-- 用途卡片 两列 -->
+    <div class="grid-2">
+        <div class="card">
+            <span class="card-icon">📋</span>
+            <h3>赛事动态与资讯</h3>
+            <p>关注热门联赛、杯赛及俱乐部动向，获取比分、赛程和重要转会信息，让看球更投入。</p>
+            <div class="meta">覆盖足球 · 篮球 · 网球等主流项目</div>
+        </div>
+        <div class="card">
+            <span class="card-icon">🧘</span>
+            <h3>日常训练灵感</h3>
+            <p>从热身动作到恢复拉伸，提供适合不同阶段的训练建议，帮你在家或户外保持运动习惯。</p>
+            <div class="meta">碎片时间 · 零基础友好</div>
+        </div>
+    </div>
+
+    <!-- 三列特点/场景 -->
+    <div class="grid-3">
+        <div class="card">
+            <span class="card-icon">🌱</span>
+            <h3>新手起步</h3>
+            <p>不必追求专业级强度，从每日15分钟的活动开始，逐步建立自己的运动节奏。</p>
+        </div>
+        <div class="card">
+            <span class="card-icon">🤝</span>
+            <h3>社群氛围</h3>
+            <p>与同好交流战术、分享跑步路线、互相鼓励打卡，运动路上不孤单。</p>
+        </div>
+        <div class="card">
+            <span class="card-icon">📱</span>
+            <h3>多端同步</h3>
+            <p>手机、平板、电脑上都能快速浏览，随时随地查看最新动态与计划。</p>
+        </div>
+    </div>
+
+    <!-- 适合人群（卡片式） -->
+    <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; color: #0f172a;">适合这样的你</h2>
+    <div class="persona-grid">
+        <div class="persona-card">
+            <h4>🏋️ 运动爱好者</h4>
+            <p>已经养成锻炼习惯，希望了解更多深度内容、比赛分析和训练方法。</p>
+        </div>
+        <div class="persona-card">
+            <h4>🧑‍💻 久坐上班族</h4>
+            <p>工作日活动量不足，想要利用午休或晚间进行轻度运动改善状态。</p>
+        </div>
+        <div class="persona-card">
+            <h4>👨‍👩‍👧 家庭运动派</h4>
+            <p>带着家人一起动起来，寻找适合不同年龄段的亲子运动和趣味游戏。</p>
+        </div>
+        <div class="persona-card">
+            <h4>📊 数据控</h4>
+            <p>喜欢研究比赛数据、球员表现和战术趋势，享受理性看球的乐趣。</p>
+        </div>
+    </div>
+
+    <!-- 自然链接段落 -->
+    <div class="link-paragraph">
+        <p>
+            如果想让运动成为生活里更自然的一部分，不妨多了解一些好用的工具和信息来源。
+            比如，<a href="https://app-official-leyusports.com.cn">乐鱼体育</a>就是一个能帮你连接赛事、训练和社群的平台，
+            无论是查赛程、看集锦，还是找运动伙伴，都能在这里找到合适的内容。页面干净、信息直观，适合日常随手打开。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+        <h4>❓ 常见问题速览</h4>
+        <div class="faq-item">
+            <strong>没有运动基础也能用吗？</strong>
+            <p>当然可以。平台的内容涵盖入门到进阶，你可以根据自己当前的水平选择感兴趣的部分。</p>
+        </div>
+        <div class="faq-item">
+            <strong>信息更新及时吗？</strong>
+            <p>赛事数据和动态通常会在比赛结束后快速更新，同时会有编辑精选的回顾与分析。</p>
+        </div>
+        <div class="faq-item">
+            <strong>需要注册才能浏览吗？</strong>
+            <p>大部分内容公开可见，部分个性化功能（如收藏、记录）建议注册后使用。</p>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+        乐鱼体育 · 让运动更贴近日常
+    </div>
+</div>
+</body>
+</html>
