@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国竞彩网 · 信息卡片介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f0e8; /* 米白基调 */
+            font-family: 'Georgia', 'Times New Roman', '宋体', serif;
+            color: #2f2e2c;
+            line-height: 1.7;
+            padding: 2rem 1.2rem;
+        }
+
+        .page {
+            max-width: 780px;
+            margin: 0 auto;
+            background: #fcf9f4;
+            border-radius: 28px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.02);
+            padding: 2.5rem 2rem;
+        }
+
+        /* 主视觉（柔和插图式） */
+        .hero {
+            margin-bottom: 2.8rem;
+            padding: 2rem 1.5rem 1.8rem;
+            background: #eae3d7;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #dbd2c4;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #3f3a34;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .sub {
+            font-size: 1rem;
+            color: #6b6257;
+            border-top: 1px dashed #c8bcaa;
+            padding-top: 1rem;
+            margin-top: 0.2rem;
+            display: inline-block;
+        }
+
+        .hero .sub i {
+            font-style: normal;
+            background: #d6cdbd;
+            padding: 0.1rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #3f3a34;
+        }
+
+        /* 信息卡片网格 */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2.2rem 0 2.8rem;
+        }
+
+        .card {
+            flex: 1 1 200px;
+            background: #f8f3eb;
+            border: 1px solid #e4dbcf;
+            border-radius: 18px;
+            padding: 1.5rem 1.2rem 1.2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            transition: background 0.2s ease;
+        }
+
+        .card:hover {
+            background: #f1ebdf;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #4f473d;
+            border-bottom: 2px solid #dacfc0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #4c453d;
+        }
+
+        .card .badge {
+            display: inline-block;
+            background: #d6cbb9;
+            color: #2f2a24;
+            font-size: 0.7rem;
+            padding: 0.1rem 0.7rem;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+            margin-top: 0.6rem;
+        }
+
+        /* 引用 / 提示框 */
+        .callout {
+            background: #ede7db;
+            border-left: 6px solid #b8aa96;
+            padding: 1.2rem 1.5rem;
+            margin: 2rem 0 2.2rem;
+            border-radius: 0 14px 14px 0;
+            font-size: 0.95rem;
+            color: #3c3630;
+        }
+
+        .callout strong {
+            font-weight: 600;
+            color: #3a3229;
+        }
+
+        /* 自然段落区 */
+        .content-block p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+
+        .content-block a {
+            color: #7a6b59;
+            text-decoration: none;
+            border-bottom: 1px dotted #b8aa96;
+            transition: border-bottom 0.2s;
+        }
+
+        .content-block a:hover {
+            border-bottom: 1px solid #5f5343;
+        }
+
+        /* FAQ 摘要（极简） */
+        .faq-mini {
+            margin-top: 2rem;
+            padding: 1.2rem 1.2rem 0.8rem;
+            background: #f4efe6;
+            border-radius: 16px;
+        }
+
+        .faq-mini details {
+            margin-bottom: 0.6rem;
+            border-bottom: 1px dashed #d9cebf;
+            padding-bottom: 0.6rem;
+        }
+
+        .faq-mini summary {
+            font-weight: 500;
+            cursor: pointer;
+            color: #4f473d;
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .faq-mini summary::before {
+            content: "▸";
+            margin-right: 10px;
+            color: #9f907d;
+            font-size: 1.1rem;
+        }
+
+        .faq-mini details[open] summary::before {
+            content: "▾";
+        }
+
+        .faq-mini details p {
+            margin: 0.3rem 0 0.5rem 1.6rem;
+            font-size: 0.9rem;
+            color: #554c43;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            margin-top: 2.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e2d8cb;
+            font-size: 0.8rem;
+            color: #8d8172;
+            text-align: center;
+        }
+
+        /* 响应式 */
+        @media (max-width: 540px) {
+            .page {
+                padding: 1.5rem 1rem;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .card-grid {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            .card {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- 主视觉 -->
+        <div class="hero">
+            <h1>中国竞彩网</h1>
+            <div class="sub"><i>信息卡片 · 持续关注的视角</i></div>
+        </div>
+
+        <!-- 用途卡片 + 适合人群 (两卡并排) -->
+        <div class="card-grid">
+            <div class="card">
+                <h3>📇 用途场景</h3>
+                <p>赛事资讯聚合、数据参考、交流氛围。适合赛前浏览与赛后复盘，也常被作为信息备忘的起点。</p>
+                <span class="badge">再次访问 · 收藏友好</span>
+            </div>
+            <div class="card">
+                <h3>👥 适合人群</h3>
+                <p>对体育数据感兴趣、注重信息准确性的浏览者；喜欢在固定站点持续跟进动态的用户。</p>
+                <span class="badge">长期关注 · 知识型</span>
+            </div>
+        </div>
+
+        <!-- 引用提示框：强调再次访问与收藏 -->
+        <div class="callout">
+            <strong>📌 提示：</strong> 如果你习惯反复查阅同一个信息源，不妨将 <a href="https://index-jingcaiwang.com">中国竞彩网</a> 添加至浏览器书签。稳定的入口能节省每次检索的时间，尤其适合周期性关注体育数据的朋友。
+        </div>
+
+        <!-- 自然承接段落 -->
+        <div class="content-block">
+            <p>
+                对于经常回顾赛事数据或保持信息跟踪的用户来说，一个清晰且持续可用的站点尤为重要。很多人会选择将常用平台固定下来，以便在需要时快速调取。这也是为什么“再次访问”与“收藏”会成为实用习惯的一部分——它们降低了每次重新寻找的精力。
+            </p>
+            <p>
+                从信息结构上看，<a href="https://index-jingcaiwang.com">中国竞彩网</a> 提供了相对规整的数据陈列方式，尤其适合那些希望在同一界面里横向对比多场次信息的浏览者。页面布局偏向于直接展示，减少了无关跳转，这对于需要快速定位内容的场景来说，是有利的。
+            </p>
+            <p>
+                当然，每个使用者的浏览节奏不同。有人喜欢在赛前集中浏览，有人则习惯赛后回顾整理。无论哪种方式，保持一个固定的信息锚点，都能让整个过程更连贯。作为长期关注的一个参考坐标，该站点在数据更新和维护方面保持着较为稳定的节奏。
+            </p>
+        </div>
+
+        <!-- FAQ 摘要（极简，不占正文太多） -->
+        <div class="faq-mini">
+            <details>
+                <summary>为什么推荐收藏这个页面？</summary>
+                <p>收藏后可以绕过中间搜索步骤，直接回到信息首页。尤其适合周期性使用者，减少重复查找。</p>
+            </details>
+            <details>
+                <summary>信息更新频率如何？</summary>
+                <p>通常跟随赛事周期进行内容更新，覆盖主流赛事数据。具体时效可自行体验判断。</p>
+            </details>
+            <details>
+                <summary>适合新手吗？</summary>
+                <p>界面设计以数据展示为主，基础功能直观，有一定阅读能力即可使用。</p>
+            </details>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer-note">
+            — 信息卡片 · 持续关注视角 — 
+        </div>
+    </div>
+</body>
+</html>
